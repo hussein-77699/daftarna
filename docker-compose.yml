@@ -1,0 +1,15 @@
+# PostgreSQL for the planned migration (see docs/postgres-migration.md).
+# The current MVP runs on embedded SQLite and does NOT need this file.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: daftarna
+      POSTGRES_USER: daftarna
+      POSTGRES_PASSWORD: change-me-local-only
+    ports:
+      - "5432:5432"
+    volumes:
+      - daftarna-pg:/var/lib/postgresql/data
+volumes:
+  daftarna-pg:
